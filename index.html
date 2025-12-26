@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>For Nitika 💖</title>
+<style>
+html, body {
+  margin:0; padding:0; width:100%; height:100%; overflow:hidden;
+  font-family:'Georgia', serif; background:#0b0f3e;
+}
+
+/* SONG SELECTION */
+#songChoice {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  background: linear-gradient(135deg, #0b0f3e, #1a1f5a);
+  color:white; text-align:center; z-index:20;
+}
+#songChoice h1 { font-size:2.5em; margin-bottom:20px; text-shadow:0 0 10px #ffd700; }
+#songChoice button {
+  padding:15px 25px; margin:10px; border:none; border-radius:12px;
+  background:#ffd700; color:#0b0f3e; cursor:pointer; font-size:1.1em; font-weight:bold;
+  box-shadow:0 0 12px #ffd700; transition: transform 0.3s;
+}
+#songChoice button:hover { transform:scale(1.1); }
+
+/* FRONT PANEL */
+#frontPanel {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  background: linear-gradient(135deg, #0b0f3e, #1a1f5a);
+  color:white; text-align:center; z-index:10;
+}
+#frontPanel h1 { font-size:3em; text-shadow: 0 0 12px #ffd700; margin-bottom:10px; }
+#frontPanel p { font-size:1.5em; margin-bottom:30px; }
+#frontPanel button {
+  padding:15px 30px; border-radius:14px; border:none;
+  background:#ffd700; color:#0b0f3e; cursor:pointer; font-size:1.2em;
+  box-shadow: 0 0 12px #ffd700;
+  transition: transform 0.3s;
+}
+#frontPanel button:hover { transform:scale(1.1); }
+
+/* SLIDES */
+.slide {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  opacity:0; transform:scale(0.95); transition:opacity 1s ease, transform 1s ease;
+}
+.slide.show {opacity:1; transform:scale(1); z-index:1;}
+.slide-content {
+  max-width:80%; text-align:center; color:#fefefe;
+  font-size:1.2em; line-height:1.5em;
+  background: rgba(20,20,50,0.5); padding:20px; border-radius:20px;
+  box-shadow:0 0 12px rgba(255,255,255,0.4);
+}
+
+/* BUTTONS */
+button {padding:10px 20px; border-radius:12px; border:none; background:#ffd700; color:#0b0f3e; cursor:pointer; font-weight:bold; margin-top:20px;}
+button:hover {transform:scale(1.05);}
+
+/* TEXTAREA */
+textarea {width:80%; height:80px; border-radius:12px; border:none; padding:10px; font-size:1em;}
+
+/* MINI MOVIE */
+#storyCanvas {position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;}
+#storyText {position:absolute; top:5%; width:100%; text-align:center; font-size:1.3em; color:#ffd700; opacity:0; transition:opacity 1s ease;}
+.float-heart {
+  position:absolute; width:12px; height:12px; background:rgba(255,215,0,0.8); border-radius:50%;
+  pointer-events:none; animation:floatUp 5s linear forwards;
+}
+@keyframes floatUp {0%{transform:translateY(100vh); opacity:0;}50%{opacity:1;}100%{transform:translateY(-10vh); opacity:0;}}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop></audio>
+
+<!-- SONG CHOICE -->
+<div id="songChoice">
+  <h1>Pick the song for our special day 🎶</h1>
+  <button onclick="chooseSong('music1.mp3')">In Your Arms - Sombr<br><small>Ik you love this song Nitika</small></button>
+  <button onclick="chooseSong('music2.mp3')">Every Breath You Take - The Police<br><small>Feels like I am hugging you</small></button>
+  <button onclick="chooseSong('music3.mp3')">Can't Help Falling in Love - Elvis Presley<br><small>This song is so real</small></button>
+</div>
+
+<!-- FRONT PANEL -->
+<div id="frontPanel">
+  <h1>Happy New Year, Nitika 🎉</h1>
+  <p>Here’s something special just for you…</p>
+  <button onclick="enterSite()">Enter 💖</button>
+</div>
+
+<!-- SLIDES -->
+<div class="slide show" id="slide1">
+  <div class="slide-content">Somewhere between ordinary days and quiet conversations, you became someone my heart notices without effort.</div>
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide" id="slide2">
+  <div class="slide-content">I just want you to feel special, because every moment with you is magical.</div>
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide" id="slide3">
+  <div class="slide-content">
+    <p id="preMessage">
+I love you Nitika, I can't imagine living without you. I tried to make you fall for me by making you laugh, but whenever you laugh I fall for you.  
+
+I knew it you would say "awww". If I’m wrong, sorry 😝😝  
+
+Bye love, have a great year!
+    </p>
+    <textarea id="response" placeholder="Write me something, Nitika…"></textarea>
+    <button onclick="saveResponse()">Send 💌</button>
+  </div>
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide" id="slide4">
+  <canvas id="storyCanvas"></canvas>
+  <div id="storyText">Our mini love story 💖</div>
+  <button onclick="nextSlide()">The End 💌</button>
+</div>
+
+<script>
+// SONG SELECTION
+function chooseSong(src){
+  const audio = document.getElementById("bgMusic");
+  audio.src = src;
+  audio.play().catch(()=>{});
+  document.getElementById("songChoice").style.display="none";
+  document.getElementById("frontPanel").style.display="flex";
+}
+
+// ENTER SITE
+function enterSite(){
+  document.getElementById("frontPanel").style.display="none";
+  slides[currentSlide].classList.add("show");
+}
+
+// SAVE RESPONSE
+function saveResponse(){
+  const txt=document.getElementById("response").value;
+  localStorage.setItem("herMessage",txt);
+  alert("💌 Your message has been saved, Nitika!");
+}
+
+// SLIDESHOW
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+function nextSlide(){
+  if(currentSlide < slides.length -1){
+    slides[currentSlide].classList.remove("show");
+    currentSlide++;
+    slides[currentSlide].classList.add("show");
+    if(currentSlide === slides.length-1){ startMiniMovie(); }
+  }
+}
+
+// MINI LOVE MOVIE
+function startMiniMovie(){
+  const canvas = document.getElementById("storyCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const boy = {x:50, y:canvas.height-120, size:30};
+  const girl = {x:canvas.width-80, y:canvas.height-120, size:30};
+  const hearts = [];
+  const stars = [];
+  const footprints = [];
+
+  // Background stars
+  for(let i=0;i<100;i++){ stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*2+1}); }
+
+  // Narration
+  const narration = [
+    "Once upon a time…",
+    "Two hearts moving slowly toward each other…",
+    "Every step filled with laughter and joy…",
+    "And then, they finally meet at the center of their world ❤️"
+  ];
+  const storyText = document.getElementById("storyText");
+  let narrationIndex = 0;
+  function showNarration(){
+    storyText.innerText = narration[narrationIndex];
+    storyText.style.opacity = 1;
+    setTimeout(()=>{
+      storyText.style.opacity=0;
+      narrationIndex++;
+      if(narrationIndex<narration.length){ setTimeout(showNarration, 1000); }
+    },3000);
+  }
+  showNarration();
+
+  const startTime = Date.now();
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Stars
+    stars.forEach(s=>{
+      ctx.fillStyle="white";
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    // Boy silhouette
+    ctx.fillStyle="#ffd700";
+    ctx.fillRect(boy.x, boy.y-boy.size, boy.size, boy.size);
+    footprints.push({x:boy.x+boy.size/2, y:boy.y, color:"#ffd700"});
+
+    // Girl silhouette
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(girl.x, girl.y-girl.size, girl.size, girl.size);
+    footprints.push({x:girl.x+girl.size/2, y:girl.y, color:"#ffffff"});
+
+    // Draw footprints
+    footprints.forEach(f=>{
+      ctx.fillStyle = f.color;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,4,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    // Move toward center (12s total)
+    const elapsed = Date.now() - startTime;
+    const duration = 12000;
+    const progress = Math.min(elapsed/duration,1);
+    boy.x = 50 + (canvas.width/2 - 90)*progress;
+    girl.x = canvas.width-80 - (canvas.width/2 - 90)*progress;
+
+    // Floating hearts
+    if(Math.random()<0.02){ hearts.push({x:canvas.width/2, y:canvas.height/2, size:8 + Math.random()*5, dy:Math.random()*-1.5-0.5}); }
+    hearts.forEach((h,i)=>{
+      ctx.fillStyle="rgba(255,215,0,0.8)";
+      ctx.beginPath();
+      ctx.arc(h.x,h.y,h.size/2,0,Math.PI*2);
+      ctx.fill();
+      h.y += h.dy;
+      if(h.y<0) hearts.splice(i,1);
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>st heartBtn = document.getElementById("heartBtn");
+let clickCount = 0;
+heartBtn.addEventListener("click", ()=>{
+  clickCount++;
+  if(navigator.vibrate) navigator.vibrate(50);
+  const msg = document.getElementById("clickMsg");
+  if(clickCount===10) msg.innerText="💌 A message is waiting for you!";
+  if(clickCount===30) msg.innerText="❤️ Thank you for clicking, Nitika!";
+});
+</script>
+</body>
+</html>
